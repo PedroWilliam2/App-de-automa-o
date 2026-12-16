@@ -52,6 +52,7 @@ class App(ctk.CTk):
             pady=10
         )
 
+        #essas são as etapas que o back coloquei só pra preencher a tela com alguma coisa
         etapas = [
             "Localizar todos os arquivos PDF da pasta.",
             "Separar os documentos pelo nome de cada USF.",
@@ -84,6 +85,7 @@ class App(ctk.CTk):
 
         ctk.CTkLabel(
             self.rodape,
+            #nem sei pq coloquei isso
             text="سلاماليكوس في مرآبي",
             font=("Arial", 13)
         ).pack(side="left")
