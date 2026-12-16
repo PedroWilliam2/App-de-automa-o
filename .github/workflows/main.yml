@@ -1,0 +1,32 @@
+
+name: Gerar EXE Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: |
+          pip install pyinstaller customtkinter pypdf
+
+      - name: Gerar EXE
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --collect-all customtkinter --name "PDF Merger" main.py
+
+      - name: Disponibilizar EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: PDF-Merger-Windows
+          path: dist/PDF Merger.exe
