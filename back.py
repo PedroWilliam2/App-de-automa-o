@@ -4,7 +4,7 @@ from pypdf import PdfWriter
 
 
 class PDFMerger:
-    #caminho do front vem da pasta
+    #caminho da pasta vem do front em main.py
     def __init__(self, pasta):
         self.pasta = Path(pasta)
 
